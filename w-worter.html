@@ -12,38 +12,52 @@
 <link rel="stylesheet" href="css/verbos.css">
 <style>
 .intro-box, .outro-box {
- margin: 15px 0 25px 0;
- padding: 15px;
- background-color: #f8f9fa;
- border-left: 4px solid #e91e63;
- border-radius: 4px;
+ margin: 30px 0;
+ padding: 22px 26px;
+ background-color: #ffffff;
+ border: 2px solid #f48fb1;
+ border-left: 6px solid #e91e63;
+ border-radius: 8px;
+ box-shadow: 0 4px 12px rgba(233, 30, 99, 0.08);
 }
-.outro-box {
- margin-top: 25px;
- margin-bottom: 0;
+.spickzettel-box {
+ background-color: #fff8fa;
+ border: 2px solid #e91e63;
+ border-left: 7px solid #c2185b;
+ margin-top: 20px;
+ margin-bottom: 45px;
 }
 .intro-box h2, .outro-box h2 {
  margin-top: 0;
- margin-bottom: 6px;
- font-size: 1.1em;
- color: #333;
+ margin-bottom: 14px;
+ font-size: 1.25em;
+ color: #c2185b;
+ border-bottom: 1px solid #fce4ec;
+ padding-bottom: 8px;
 }
 .intro-box p, .outro-box p {
- margin: 0 0 12px 0;
- font-size: 0.95em;
- color: #555;
- line-height: 1.4;
+ margin: 0 0 14px 0;
+ font-size: 0.96em;
+ color: #444;
+ line-height: 1.5;
 }
-.outro-box p:last-child {
+.outro-box p:last-child, .intro-box p:last-child {
  margin-bottom: 0;
 }
 .audio-btn {
- background: none;  
- border: none;
+ background: #fce4ec;
+ border: 1px solid #f48fb1;
+ border-radius: 6px;
  cursor: pointer;
- font-size: 0.9em;
- padding: 0;
- margin-left: 4px;
+ font-size: 0.95em;
+ padding: 3px 7px;
+ margin-left: 6px;
+ vertical-align: middle;
+ transition: transform 0.1s ease, background-color 0.2s;
+}
+.audio-btn:hover {
+ transform: scale(1.1);
+ background: #f8bbd0;
 }
 .conj-cell {
  font-size: 0.9em;
@@ -56,47 +70,74 @@
  margin-top: 2px;
 }
 .section-title {
- font-size: 1.4em;
+ font-size: 1.45em;
  color: #e91e63;
- margin: 30px 0 15px 0;
+ margin: 45px 0 18px 0;
+ padding-bottom: 8px;
+ border-bottom: 2px solid #f8bbd0;
  font-weight: 700;
 }
 .german-text {
  cursor: pointer;
  color: #0056b3;
+ font-weight: 500;
 }
 .german-text:hover {
  text-decoration: underline;
 }
 .table-container {
  overflow-x: auto;
- margin-bottom: 20px;
+ margin: 20px 0 35px 0;
+ background-color: #ffffff;
+ border: 2px solid #e0e0e0;
+ border-radius: 8px;
+ box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+.intro-box .table-container {
+ margin: 16px 0 20px 0;
+ border: 1.5px solid #f48fb1;
+ box-shadow: none;
 }
 table {
  width: 100%;
  border-collapse: collapse;
- margin-top: 10px;
+ margin: 0;
 }
 th, td {
- padding: 10px 12px;
- border: 1px solid #ddd;
+ padding: 12px 15px;
+ border: 1px solid #e0e0e0;
  text-align: left;
+ vertical-align: middle;
 } 
 th {
- background-color: #f2f2f2;
+ background-color: #fce4ec;
+ color: #880e4f;
  font-weight: 700;
+ border-bottom: 2px solid #f48fb1;
+}
+tbody tr:nth-child(even) {
+ background-color: #fafafa;
 }
 td small {
  display: block;
  color: #666;
- font-size: 0.85em;
- margin-top: 2px;
+ font-size: 0.86em;
+ margin-top: 4px;
+}
+.truco-box {
+ margin-top: 16px;
+ padding: 12px 16px;
+ background-color: #ffffff;
+ border: 1.5px dashed #e91e63;
+ border-radius: 6px;
+ color: #333;
+ font-size: 0.95em;
 }
 </style>
 </head>
 <body>
 <!-- Header Rosa Chicle -->
-    <header class="site-header">
+<header class="site-header">
   <div class="header-container">
     <a href="index.html" class="logo">Deutsch</a>
     <nav class="nav-container">
@@ -123,14 +164,14 @@ td small {
         <li><a href="unidades-tiempo.html" class="nav-link">Unidades de Tiempo</a></li>
         <li><a href="preposiciones.html" class="nav-link">Preposiciones</a></li>
         <li><a href="vocabulario-hotel.html" class="nav-link">Hotel</a></li>
-        <li><a href="w-worter.html" class="nav-link">W-Wörter</a></li>
+        <li><a href="w-worter.html" class="nav-link active">W-Wörter</a></li>
         <li><a href="saludos.html" class="nav-link">Saludos</a></li>
         <li><a href="numeros.html" class="nav-link">Números</a></li>
         <li><a href="casos.html" class="nav-link">Casos</a></li>
         <li><a href="coenctores.html" class="nav-link">Conectores</a></li>
         <li><a href="hora.html" class="nav-link">La Hora</a></li>
         <li class="dropdown">
-          <a href="#" class="nav-link dropdown-btn active">Adjetivos</a>
+          <a href="#" class="nav-link dropdown-btn">Adjetivos</a>
           <ul class="dropdown-menu">
             <li><a href="adjetivos.html">Lista de adjetivos</a></li>
             <li><a href="lista-adjetivos.html">Lista de adjetivos</a></li>
@@ -140,8 +181,249 @@ td small {
     </nav>
   </div>
 </header>
+
 <main class="main-container" style="padding: 20px; max-width: 1200px; margin: 0 auto;">
- <h1 class="section-title">❓ W - Wörter (Partículas Interrogativas)</h1>
+ <h1 class="section-title" style="margin-top: 15px;">❓ W - Wörter (Partículas Interrogativas)</h1>
+
+ <!-- SPICKZETTEL 1: W-FRAGEN -->
+ <div class="intro-box spickzettel-box">
+   <h2>Spickzettel 1: W-Fragen</h2>
+   <div class="table-container">
+     <table>
+       <thead>
+         <tr>
+           <th style="width: 26%;">Fragewort</th>
+           <th style="width: 24%;">Español</th>
+           <th style="width: 50%;">Beispiel</th>
+         </tr>
+       </thead>
+       <tbody>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wer?', this)">Wer?</span>
+             <button class="audio-btn" onclick="playAudio('Wer?', this)" title="Escuchar">🔊</button>
+             <small>¿quién?</small>
+           </td>
+           <td>¿quién?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wer ist das?', this)">Wer ist das?</span>
+             <button class="audio-btn" onclick="playAudio('Wer ist das?', this)" title="Escuchar">🔊</button>
+             <small>¿Quién es?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Was?', this)">Was?</span>
+             <button class="audio-btn" onclick="playAudio('Was?', this)" title="Escuchar">🔊</button>
+             <small>¿qué?</small>
+           </td>
+           <td>¿qué?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Was kaufst du?', this)">Was kaufst du?</span>
+             <button class="audio-btn" onclick="playAudio('Was kaufst du?', this)" title="Escuchar">🔊</button>
+             <small>¿Qué compras?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wo?', this)">Wo?</span>
+             <button class="audio-btn" onclick="playAudio('Wo?', this)" title="Escuchar">🔊</button>
+             <small>¿dónde?</small>
+           </td>
+           <td>¿dónde?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wo ist das Hotel?', this)">Wo ist das Hotel?</span>
+             <button class="audio-btn" onclick="playAudio('Wo ist das Hotel?', this)" title="Escuchar">🔊</button>
+             <small>¿Dónde está el hotel?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wohin?', this)">Wohin?</span>
+             <button class="audio-btn" onclick="playAudio('Wohin?', this)" title="Escuchar">🔊</button>
+             <small>¿adónde?</small>
+           </td>
+           <td>¿adónde?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wohin fährst du?', this)">Wohin fährst du?</span>
+             <button class="audio-btn" onclick="playAudio('Wohin fährst du?', this)" title="Escuchar">🔊</button>
+             <small>¿Adónde vas?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Woher?', this)">Woher?</span>
+             <button class="audio-btn" onclick="playAudio('Woher?', this)" title="Escuchar">🔊</button>
+             <small>¿de dónde?</small>
+           </td>
+           <td>¿de dónde?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Woher kommst du?', this)">Woher kommst du?</span>
+             <button class="audio-btn" onclick="playAudio('Woher kommst du?', this)" title="Escuchar">🔊</button>
+             <small>¿De dónde vienes?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wann?', this)">Wann?</span>
+             <button class="audio-btn" onclick="playAudio('Wann?', this)" title="Escuchar">🔊</button>
+             <small>¿cuándo?</small>
+           </td>
+           <td>¿cuándo?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wann öffnet der Supermarkt?', this)">Wann öffnet der Supermarkt?</span>
+             <button class="audio-btn" onclick="playAudio('Wann öffnet der Supermarkt?', this)" title="Escuchar">🔊</button>
+             <small>¿Cuándo abre el supermercado?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Um wie viel Uhr?', this)">(Um) wie viel Uhr?</span>
+             <button class="audio-btn" onclick="playAudio('Um wie viel Uhr?', this)" title="Escuchar">🔊</button>
+             <small>¿a qué hora?</small>
+           </td>
+           <td>¿(a) qué hora?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Um wie viel Uhr fährt der Zug?', this)">Um wie viel Uhr fährt der Zug?</span>
+             <button class="audio-btn" onclick="playAudio('Um wie viel Uhr fährt der Zug?', this)" title="Escuchar">🔊</button>
+             <small>¿A qué hora sale el tren?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie lange?', this)">Wie lange?</span>
+             <button class="audio-btn" onclick="playAudio('Wie lange?', this)" title="Escuchar">🔊</button>
+             <small>¿cuánto tiempo?</small>
+           </td>
+           <td>¿cuánto tiempo?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie lange bleibst du?', this)">Wie lange bleibst du?</span>
+             <button class="audio-btn" onclick="playAudio('Wie lange bleibst du?', this)" title="Escuchar">🔊</button>
+             <small>¿Cuánto tiempo te quedas?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie oft?', this)">Wie oft?</span>
+             <button class="audio-btn" onclick="playAudio('Wie oft?', this)" title="Escuchar">🔊</button>
+             <small>¿con qué frecuencia?</small>
+           </td>
+           <td>¿con qué frecuencia?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie oft fährt der Bus?', this)">Wie oft fährt der Bus?</span>
+             <button class="audio-btn" onclick="playAudio('Wie oft fährt der Bus?', this)" title="Escuchar">🔊</button>
+             <small>¿Con qué frecuencia pasa el autobús?</small>
+             <div style="margin-top: 8px; padding-top: 6px; border-top: 1px dashed #e0e0e0;">
+               <span class="german-text" onclick="playAudio('vorbeikommen. Wie oft kommt der Bus vorbei?', this)">vorbeikommen: Wie oft kommt der Bus vorbei?</span>
+               <button class="audio-btn" onclick="playAudio('vorbeikommen. Wie oft kommt der Bus vorbei?', this)" title="Escuchar">🔊</button>
+               <small>pasar: ¿Con qué frecuencia pasa por aquí el autobús?</small>
+             </div>
+             <div style="margin-top: 8px; padding-top: 6px; border-top: 1px dashed #e0e0e0;">
+               <span class="german-text" onclick="playAudio('Wie oft gehst du in der Woche zum Fitnessstudio? Ich gehe zwei Mal in der Woche zum Fitnessstudio.', this)">Wie oft gehst du in der Woche / im Monat / im Jahr zum Fitnessstudio? Ich gehe zwei Mal in der Woche zum Fitnessstudio.</span>
+               <button class="audio-btn" onclick="playAudio('Wie oft gehst du in der Woche zum Fitnessstudio? Ich gehe zwei Mal in der Woche zum Fitnessstudio.', this)" title="Escuchar">🔊</button>
+               <small>¿Con qué frecuencia vas a la semana, al mes o al año al gimnasio? Voy dos veces a la semana al gimnasio.</small>
+             </div>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie viel?', this)">Wie viel?</span>
+             <button class="audio-btn" onclick="playAudio('Wie viel?', this)" title="Escuchar">🔊</button>
+             <small>¿cuánto?</small>
+           </td>
+           <td>¿cuánto? (singular)</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie viel kostet das Zimmer?', this)">Wie viel kostet das Zimmer?</span>
+             <button class="audio-btn" onclick="playAudio('Wie viel kostet das Zimmer?', this)" title="Escuchar">🔊</button>
+             <small>¿Cuánto cuesta la habitación?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie viele?', this)">Wie viele?</span>
+             <button class="audio-btn" onclick="playAudio('Wie viele?', this)" title="Escuchar">🔊</button>
+             <small>¿cuántos o cuántas?</small>
+           </td>
+           <td>¿cuántos/as?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie viele Nächte bleibst du? Die Nacht, die Nächte.', this)">Wie viele Nächte bleibst du?</span>
+             <button class="audio-btn" onclick="playAudio('Wie viele Nächte bleibst du? Die Nacht, die Nächte.', this)" title="Escuchar">🔊</button>
+             <small>¿Cuántas noches te quedas? — die Nacht, die Nächte</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie?', this)">Wie?</span>
+             <button class="audio-btn" onclick="playAudio('Wie?', this)" title="Escuchar">🔊</button>
+             <small>¿cómo?</small>
+           </td>
+           <td>¿cómo?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wie ist das Frühstück?', this)">Wie ist das Frühstück?</span>
+             <button class="audio-btn" onclick="playAudio('Wie ist das Frühstück?', this)" title="Escuchar">🔊</button>
+             <small>¿Cómo es el desayuno?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Warum? Weshalb? Wieso?', this)">Warum? / Weshalb? / Wieso?</span>
+             <button class="audio-btn" onclick="playAudio('Warum? Weshalb? Wieso?', this)" title="Escuchar">🔊</button>
+             <small>¿por qué?</small>
+           </td>
+           <td>¿por qué?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Warum kommst du zu spät?', this)">Warum kommst du zu spät?</span>
+             <button class="audio-btn" onclick="playAudio('Warum kommst du zu spät?', this)" title="Escuchar">🔊</button>
+             <small>¿Por qué llegas tarde?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Welcher? Welche? Welches?', this)">Welcher (m) / Welche (f) / Welches (n)?</span>
+             <button class="audio-btn" onclick="playAudio('Welcher? Welche? Welches?', this)" title="Escuchar">🔊</button>
+             <small>¿cuál?</small>
+           </td>
+           <td>¿cuál?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Welches Zimmer hast du?', this)">Welches Zimmer hast du?</span>
+             <button class="audio-btn" onclick="playAudio('Welches Zimmer hast du?', this)" title="Escuchar">🔊</button>
+             <small>¿Cuál habitación tienes?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Wen? Wem?', this)">Wen? / Wem?</span>
+             <button class="audio-btn" onclick="playAudio('Wen? Wem?', this)" title="Escuchar">🔊</button>
+             <small>¿a quién?</small>
+           </td>
+           <td>¿a quién?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Wen triffst du? Wem schreibst du?', this)">Wen triffst du? / Wem schreibst du?</span>
+             <button class="audio-btn" onclick="playAudio('Wen triffst du? Wem schreibst du?', this)" title="Escuchar">🔊</button>
+             <small>¿A quién encuentras? ¿A quién le escribes?</small>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <span class="german-text" onclick="playAudio('Mit wem? Womit?', this)">Mit wem? / Womit?</span>
+             <button class="audio-btn" onclick="playAudio('Mit wem? Womit?', this)" title="Escuchar">🔊</button>
+             <small>¿con quién? ¿con qué?</small>
+           </td>
+           <td>¿con quién? / ¿con qué?</td>
+           <td>
+             <span class="german-text" onclick="playAudio('Mit wem gehst du? Womit fährst du?', this)">Mit wem gehst du? / Womit fährst du?</span>
+             <button class="audio-btn" onclick="playAudio('Mit wem gehst du? Womit fährst du?', this)" title="Escuchar">🔊</button>
+             <small>¿Con quién vas? ¿En qué o con qué vas?</small>
+           </td>
+         </tr>
+       </tbody>
+     </table>
+   </div>
+   <div class="truco-box">
+     <strong>Truco:</strong> el verbo va en 2.ª posición → <em>Wann öffnet der Supermarkt?</em> · <strong>Wohin</strong> = movimiento (Akkusativ), <strong>Wo</strong> = lugar (Dativ).
+   </div>
+ </div>
+
  <div class="intro-box">
  <h2>Preguntas Informativas en Alemán</h2>
  <p>Las <strong>W-Fragen</strong> comienzan con una palabra interrogativa que empieza por "W". Haz clic sobre las frases en alemán o sobre el botón de voz 🔊 para escuchar la pronunciación.</p>
@@ -161,13 +443,13 @@ td small {
  <tr>
         <td>
           <span class="german-text" onclick="playAudio('Wo?', this)">Wo?</span>
-          <button class="audio-btn" onclick="playAudio('Wo?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wo?', this)" title="Escuchar">🔊</button>
           <small>¿Dónde?</small>
         </td>
         <td>¿Dónde?</td>
         <td>
           <span class="german-text" onclick="playAudio('Wo wohnst du?', this)">Wo wohnst du?</span>
-          <button class="audio-btn" onclick="playAudio('Wo wohnst du?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wo wohnst du?', this)" title="Escuchar">🔊</button>
           <small>¿Dónde vives?</small>
         </td>
         <td>¿Dónde vives?</td>
@@ -175,13 +457,13 @@ td small {
       <tr>
         <td>
           <span class="german-text" onclick="playAudio('Was?', this)">Was?</span>
-          <button class="audio-btn" onclick="playAudio('Was?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Was?', this)" title="Escuchar">🔊</button>
           <small>¿Qué?</small>
         </td>
         <td>¿Qué?</td>
         <td>
           <span class="german-text" onclick="playAudio('Was machst du?', this)">Was machst du?</span>
-          <button class="audio-btn" onclick="playAudio('Was machst du?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Was machst du?', this)" title="Escuchar">🔊</button>
           <small>¿Qué haces?</small>
         </td>
         <td>¿Qué haces?</td>
@@ -189,13 +471,13 @@ td small {
       <tr>
         <td>
           <span class="german-text" onclick="playAudio('Wann?', this)">Wann?</span>
-          <button class="audio-btn" onclick="playAudio('Wann?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wann?', this)" title="Escuchar">🔊</button>
           <small>¿Cuándo?</small>
         </td>
         <td>¿Cuándo?</td>
         <td>
           <span class="german-text" onclick="playAudio('Wann fährt der Zug ab?', this)">Wann fährt der Zug ab?</span>
-          <button class="audio-btn" onclick="playAudio('Wann fährt der Zug ab?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wann fährt der Zug ab?', this)" title="Escuchar">🔊</button>
           <small>¿Cuándo sale el tren?</small>
         </td>
         <td>¿Cuándo sale el tren?</td>
@@ -203,13 +485,13 @@ td small {
       <tr>
         <td>
           <span class="german-text" onclick="playAudio('Warum?', this)">Warum?</span>
-          <button class="audio-btn" onclick="playAudio('Warum?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Warum?', this)" title="Escuchar">🔊</button>
           <small>¿Por qué?</small>
         </td>
         <td>¿Por qué?</td>
         <td>
           <span class="german-text" onclick="playAudio('Warum lernst du Deutsch?', this)">Warum lernst du Deutsch?</span>
-          <button class="audio-btn" onclick="playAudio('Warum lernst du Deutsch?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Warum lernst du Deutsch?', this)" title="Escuchar">🔊</button>
           <small>¿Por qué aprendes alemán?</small>
         </td>
         <td>¿Por qué aprendes alemán?</td>
@@ -217,13 +499,13 @@ td small {
       <tr>
         <td>
           <span class="german-text" onclick="playAudio('Wie?', this)">Wie?</span>
-          <button class="audio-btn" onclick="playAudio('Wie?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wie?', this)" title="Escuchar">🔊</button>
           <small>¿Cómo?</small>
         </td>
         <td>¿Cómo?</td>
         <td>
           <span class="german-text" onclick="playAudio('Wie heißt du?', this)">Wie heißt du?</span>
-          <button class="audio-btn" onclick="playAudio('Wie heißt du?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wie heißt du?', this)" title="Escuchar">🔊</button>
           <small>¿Cómo te llamas?</small>
         </td>
         <td>¿Cómo te llamas?</td>
@@ -231,13 +513,13 @@ td small {
       <tr>
         <td>
           <span class="german-text" onclick="playAudio('Wer?', this)">Wer?</span>
-          <button class="audio-btn" onclick="playAudio('Wer?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wer?', this)" title="Escuchar">🔊</button>
           <small>¿Quién?</small>
         </td>
         <td>¿Quién?</td>
         <td>
           <span class="german-text" onclick="playAudio('Wer kommt heute?', this)">Wer kommt heute?</span>
-          <button class="audio-btn" onclick="playAudio('Wer kommt heute?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wer kommt heute?', this)" title="Escuchar">🔊</button>
           <small>¿Quién viene hoy?</small>
         </td>
         <td>¿Quién viene hoy?</td>
@@ -247,7 +529,7 @@ td small {
 </div>
 
 <!-- Sección: Regla Fija -->
-<h1 class="section-title"> Regla Fija de Estructura</h1>
+<h2 class="section-title">Regla Fija de Estructura</h2>
 <div class="table-container">
   <table>
     <thead>
@@ -277,7 +559,7 @@ td small {
 </div>
 
 <!-- Sección: Caso Especial -->
-<h1 class="section-title"> Caso Especial</h1>
+<h2 class="section-title">Caso Especial</h2>
 <div class="table-container">
   <table>
     <thead>
@@ -295,7 +577,7 @@ td small {
         </td>
         <td>
           <span class="german-text" onclick="playAudio('Wer kommt heute?', this)">Wer kommt heute?</span>
-          <button class="audio-btn" onclick="playAudio('Wer kommt heute?', this)"></button>
+          <button class="audio-btn" onclick="playAudio('Wer kommt heute?', this)" title="Escuchar">🔊</button>
           <small>Wer (Sujeto) + kommt (Verbo) + heute?</small>
         </td>
         <td>¿Quién viene hoy?</td>
